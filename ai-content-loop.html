@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An SEO × GEO Content Loop with Independent AI Reviewers — Laura Wang</title>
+  <meta name="description" content="Case study: a multi-client SEO and generative-search content system: keyword map, brief, draft, three independent AI audits, blind tests across AI answer engines, and human approval before anything is published." />
+  <link rel="canonical" href="https://laurakeita.github.io/laura-portfolio/ai-content-loop.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="An SEO × GEO Content Loop with Independent AI Reviewers" />
+  <meta property="og:description" content="Case study: a multi-client SEO and generative-search content system: keyword map, brief, draft, three independent AI audits, blind tests across AI answer engines, and human approval before anything is published." />
+  <meta property="og:url" content="https://laurakeita.github.io/laura-portfolio/ai-content-loop.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@500;600;700&family=Lora:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/case.css" />
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html#hero" class="nav-logo">Laura <span>Wang</span></a>
+    <ul class="nav-links" style="list-style:none;">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#growth-experience">Growth</a></li>
+      <li><a href="index.html#ai-growth-tools">AI Tools</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#about" class="mobile-link">About</a>
+  <a href="index.html#growth-experience" class="mobile-link">Growth</a>
+  <a href="index.html#ai-growth-tools" class="mobile-link">AI Tools</a>
+  <a href="index.html#experience" class="mobile-link">Experience</a>
+</div>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-top">
+          <p class="eyebrow">AI Workflow Design · Paid client engagement</p>
+          <h1 id="title">A content system where the AI that writes is never the AI that approves</h1>
+          <p class="lead">My first paid client for this service is a Taiwanese fine-jewelry brand on Shopline. The goal was a loop I can reuse for every client: plan from real search data, write for both Google and AI answer engines, verify before publishing, and measure afterwards. The engine is built once, and each client is one config file.</p>
+        </div>
+        <div class="hero-panel">
+          <span class="label">At a glance</span>
+          <ol><li><span><b>Plan:</b> a keyword map scored on 6 weighted dimensions, matched to pages that already exist before proposing new ones.</span></li><li><span><b>Write:</b> a brief, then a draft in the brand's voice, with no invented facts. Example scenarios are labeled as illustrative.</span></li><li><span><b>Audit:</b> three independent reviewers (SEO and GEO, fact check, brand) that never see the writer's notes.</span></li><li><span><b>Measure:</b> Search Console data including the new generative-AI scope, and click-through benchmarks fitted to the site's own data.</span></li></ol>
+        </div>
+        <div class="hero-bottom">
+          <p class="role-statement">I designed the system, set every rule and approval gate, and made the calls on live accounts. Claude Code wrote and tested the code under those rules.</p>
+          <p class="status-note">Live with first client since Dec 2026 · First article in revision</p>
+          <div class="stack"><span>Python</span><span>TypeScript</span><span>Claude Code skills & sub-agents</span><span>DataForSEO</span><span>Search Console API</span><span>Shopline Open API</span><span>Google Docs/Sheets</span><span>YAML configs</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="how">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how">From keyword to published page, with a gate at each step</h2>
+      
+      <div class="flow">
+<div class="flow-step is-built"><span class="n">Step 1</span><h3>Map</h3><p>Keywords are grouped by intent and journey stage, and each group is matched to the page that should rank for it.</p><span class="role-tag ai who">AI + code</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step is-built"><span class="n">Step 2</span><h3>Brief & draft</h3><p>The brief lists the evidence; the draft is written to be quotable as a standalone passage.</p><span class="role-tag ai who">AI</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step is-built"><span class="n">Step 3</span><h3>Audit</h3><p>Three reviewer agents run in parallel, each writing its own report file.</p><span class="role-tag ai who">AI</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step"><span class="n">Step 4</span><h3>Approve</h3><p>Comments and suggested edits in Google Docs. Nothing goes live without my sign-off and the client's.</p><span class="role-tag mine who">Me</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step is-built"><span class="n">Step 5</span><h3>Publish & review</h3><p>Uploaded as a draft only, then checked on day 0, 1 and 7, with a review window for results.</p><span class="role-tag output who">Code + me</span></div>
+</div>
+      
+    </div>
+  </section><section aria-labelledby="split">
+    <div class="container">
+      <p class="eyebrow">Human / AI split</p>
+      <h2 id="split">Who decided what</h2>
+      
+      <div class="table-wrap"><table><thead><tr><th scope="col">Stage</th><th scope="col">My decisions</th><th scope="col">AI / code</th></tr></thead><tbody><tr><th scope="row">Strategy</th><td>Keyword map spec, page priorities, and the rule that a new post can't compete with an existing page on the same topic.</td><td>Scores and clusters keywords, and proposes which page should target each group.</td></tr><tr><th scope="row">Content</th><td>Brand facts, tone, and what counts as evidence. No fabricated customer stories.</td><td>Writes and revises the draft, and blind-tests whether AI answer engines would cite it.</td></tr><tr><th scope="row">Publishing</th><td>Approves every release, and decides when to edit a page in place versus redirect it.</td><td>Fingerprints the approved draft, refuses to resubmit it, and writes changes only after an explicit approval flag.</td></tr></tbody></table></div>
+      
+    </div>
+  </section><section aria-labelledby="numbers">
+    <div class="container">
+      <p class="eyebrow">What the data changed</p>
+      <h2 id="numbers">Letting the client's own data overrule my assumptions</h2>
+      
+      <div class="metrics"><div class="metric"><span class="v">~7×</span><span class="k">overestimate removed: industry click-through curves inflated the opportunity in existing pages until I fitted a curve to the site's own non-brand data</span></div><div class="metric"><span class="v">0</span><span class="k">new articles in the January plan. Once the numbers were calibrated, optimizing existing pages beat every new topic, so that's what the plan does.</span></div><div class="metric"><span class="v">72 → fixed</span><span class="k">an external AI code review scored the first version 72/100, and I used the findings for a reliability pass</span></div><div class="metric"><span class="v">18/18</span><span class="k">end-to-end regression checks passing against a fake client before any real run</span></div></div>
+      
+    </div>
+  </section><section aria-labelledby="lessons">
+    <div class="container">
+      <p class="eyebrow">What went wrong</p>
+      <h2 id="lessons">Where the AI needed a human</h2>
+      
+      <div class="lessons"><div class="lesson"><span class="tag">Mapping</span><h3>The keyword map pointed to the wrong pages</h3><p>The first map sent topics to category pages, even though the site already had articles on those topics. One page's URL slug also described a different product than its content.</p><p class="fix"><b>Fix</b>Every existing page is now inventoried by its actual title before mapping, and a slug alone is never trusted.</p></div><div class="lesson"><span class="tag">Evidence</span><h3>Benchmarks that flatter the plan</h3><p>Industry click-through curves made every page look like a big opportunity, which would have justified a lot of new content.</p><p class="fix"><b>Fix</b>The curve is now fitted per page to the site's own data, excluding brand-heavy pages. It is written into the config only with my approval.</p></div><div class="lesson"><span class="tag">Review</span><h3>A writer grading itself passes itself</h3><p>When the same context writes and reviews, problems get explained away.</p><p class="fix"><b>Fix</b>Three reviewers each run in a fresh context, see only the article and the source data, and write separate report files. The first article came back as “Revision required”, which is how the gate should behave.</p></div><div class="lesson"><span class="tag">Measurement</span><h3>Before/after comparisons lie</h3><p>On one page, click-through dropped from 0.88% to 0.65% between two periods with no edit at all.</p><p class="fix"><b>Fix</b>Reviews now compare a locked set of non-brand queries and treat big ranking shifts as inconclusive instead of counting them as a failure or a win.</p></div></div>
+      
+    </div>
+  </section>
+  <section aria-labelledby="more">
+    <div class="container">
+      <p class="eyebrow">AI systems series</p>
+      <h2 id="more">Other systems in this series</h2>
+      <div class="series"><a href="ai-ads-mcp.html" class=""><span class="n">Case 01</span><span class="t">Multi-Client Ads MCP</span></a><a href="ai-meowjob.html" class=""><span class="n">Case 02</span><span class="t">Job-Search Agent Pipeline</span></a><a href="ai-content-loop.html" class="current"><span class="n">Case 03</span><span class="t">SEO × GEO Content Loop</span></a><a href="ai-kol-finder.html" class=""><span class="n">Case 04</span><span class="t">KOL Finder</span></a></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <small>Laura Wang · <a href="index.html" style="font-size:13px;min-height:0;display:inline">Portfolio</a></small>
+  </div>
+</footer>
+<script src="js/case.js"></script>
+</body>
+</html>

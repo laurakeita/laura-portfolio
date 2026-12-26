@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOL Finder: When Embeddings Weren't the Answer — Laura Wang</title>
+  <meta name="description" content="Case study: testing whether semantic embeddings can find influencers similar to seed creators. They couldn&#x27;t separate candidates in a pre-filtered pool, and model-based judgment did better." />
+  <link rel="canonical" href="https://laurakeita.github.io/laura-portfolio/ai-kol-finder.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="KOL Finder: When Embeddings Weren&#x27;t the Answer" />
+  <meta property="og:description" content="Case study: testing whether semantic embeddings can find influencers similar to seed creators. They couldn&#x27;t separate candidates in a pre-filtered pool, and model-based judgment did better." />
+  <meta property="og:url" content="https://laurakeita.github.io/laura-portfolio/ai-kol-finder.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@500;600;700&family=Lora:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/case.css" />
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html#hero" class="nav-logo">Laura <span>Wang</span></a>
+    <ul class="nav-links" style="list-style:none;">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#growth-experience">Growth</a></li>
+      <li><a href="index.html#ai-growth-tools">AI Tools</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#about" class="mobile-link">About</a>
+  <a href="index.html#growth-experience" class="mobile-link">Growth</a>
+  <a href="index.html#ai-growth-tools" class="mobile-link">AI Tools</a>
+  <a href="index.html#experience" class="mobile-link">Experience</a>
+</div>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-top">
+          <p class="eyebrow">AI Prototype · Influencer marketing · Honest negative result</p>
+          <h1 id="title">I expected vector search to find lookalike creators. It didn't.</h1>
+          <p class="lead">Influencer campaigns are a core part of my consulting work, and shortlisting creators is slow. I tested whether semantic embeddings of a creator's posts could find people similar to a few seed creators the client already liked. The test turned out more useful than the idea.</p>
+        </div>
+        <div class="hero-panel">
+          <span class="label">At a glance</span>
+          <ol><li><span><b>Seed:</b> 3 creators the client already works with, all in luxury fashion and lifestyle.</span></li><li><span><b>Pool:</b> 84 accounts found through brand tags, language and follower range, narrowed to 31 individual creators.</span></li><li><span><b>Score:</b> post-level embeddings compared with model judgment of audience age, brand safety and fit (1–5).</span></li><li><span><b>Result:</b> embeddings didn't separate the candidates; model judgment produced a 14-person shortlist.</span></li></ol>
+        </div>
+        <div class="hero-bottom">
+          <p class="role-statement">I framed the hypothesis, chose the seed creators and the data budget, and read the results. Claude Code built the scrapers, the embedding pipeline and the evaluation.</p>
+          <p class="status-note">Prototype · v1 complete Dec 2026 · Creator handles withheld</p>
+          <div class="stack"><span>Python</span><span>bge-small-zh embeddings</span><span>Firecrawl data providers</span><span>Tool-less LLM classification</span><span>jq</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="how">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how">Two versions, one lesson</h2>
+      
+      <div class="flow">
+<div class="flow-step is-built"><span class="n">Step 1</span><h3>v0: keyword pool</h3><p>85 candidates from hashtags. Rule-based filters couldn't clean out brand, magazine and media accounts.</p><span class="role-tag output who">Code</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step is-built"><span class="n">Step 2</span><h3>v1: brand-tag pool</h3><p>Accounts that tag the same luxury brands as the seeds, in Traditional Chinese, with 10k–300k followers.</p><span class="role-tag output who">Code</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step is-built"><span class="n">Step 3</span><h3>Classify</h3><p>A tool-less model call labels each account: individual creator, brand, or media.</p><span class="role-tag ai who">Model</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step is-built"><span class="n">Step 4</span><h3>Compare</h3><p>Embedding similarity against model judgment of fit and brand safety.</p><span class="role-tag ai who">AI + code</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step"><span class="n">Step 5</span><h3>Shortlist</h3><p>14 creators rated fit 4 or higher and brand-safe, for me to label by hand.</p><span class="role-tag mine who">Me</span></div>
+</div>
+      
+    </div>
+  </section><section aria-labelledby="numbers">
+    <div class="container">
+      <p class="eyebrow">What the test showed</p>
+      <h2 id="numbers">The numbers that changed the plan</h2>
+      
+      <div class="metrics"><div class="metric"><span class="v">−0.36</span><span class="k">correlation between embedding similarity and model-judged fit once the shared component was removed. The two signals pointed in opposite directions.</span></div><div class="metric"><span class="v">~all</span><span class="k">candidates cleared the similarity threshold of 0.581, so the threshold excluded almost no one</span></div><div class="metric"><span class="v">83rd pct</span><span class="k">the embedding rank of an account the model flagged as unsafe because it redirected to an adult platform</span></div><div class="metric"><span class="v">~807</span><span class="k">data credits used in total. I set the budget up front and logged each step.</span></div></div>
+      
+    </div>
+  </section><section aria-labelledby="why">
+    <div class="container">
+      <p class="eyebrow">Interpretation</p>
+      <h2 id="why">Why it failed, and why that's useful</h2>
+      <p class="prose">Selecting the pool by luxury brand tags had already done the topic matching. What still differed between creators was tone, visual style and price point, and text embeddings of captions don't capture those. Embeddings are good for finding a pool. Judgment is good for ranking inside it. Brand safety needs a model, or a person, reading the account in context.</p>
+      <div class="lessons"><div class="lesson"><span class="tag">Design</span><h3>Use the right tool at the right layer</h3><p>I treated similarity as a ranking signal when it was really a retrieval signal.</p><p class="fix"><b>Fix</b>Plan for v2: embeddings only build the candidate pool, and a model with no tools ranks the shortlist.</p></div><div class="lesson"><span class="tag">Data</span><h3>Thin data makes unstable scores</h3><p>Candidates in v0 had only one or a few posts each, so the scores swung widely.</p><p class="fix"><b>Fix</b>v1 pulls the 12 most recent posts for every candidate before scoring.</p></div></div>
+      
+    </div>
+  </section>
+  <section aria-labelledby="more">
+    <div class="container">
+      <p class="eyebrow">AI systems series</p>
+      <h2 id="more">Other systems in this series</h2>
+      <div class="series"><a href="ai-ads-mcp.html" class=""><span class="n">Case 01</span><span class="t">Multi-Client Ads MCP</span></a><a href="ai-meowjob.html" class=""><span class="n">Case 02</span><span class="t">Job-Search Agent Pipeline</span></a><a href="ai-content-loop.html" class=""><span class="n">Case 03</span><span class="t">SEO × GEO Content Loop</span></a><a href="ai-kol-finder.html" class="current"><span class="n">Case 04</span><span class="t">KOL Finder</span></a></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <small>Laura Wang · <a href="index.html" style="font-size:13px;min-height:0;display:inline">Portfolio</a></small>
+  </div>
+</footer>
+<script src="js/case.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Agent Pipeline for My Own Job Search — Laura Wang</title>
+  <meta name="description" content="Case study: a job-search pipeline that scans postings, scores fit, and tailors a one-page CV per role, with deterministic code for the measurable parts and AI only for judgment." />
+  <link rel="canonical" href="https://laurakeita.github.io/laura-portfolio/ai-meowjob.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="An Agent Pipeline for My Own Job Search" />
+  <meta property="og:description" content="Case study: a job-search pipeline that scans postings, scores fit, and tailors a one-page CV per role, with deterministic code for the measurable parts and AI only for judgment." />
+  <meta property="og:url" content="https://laurakeita.github.io/laura-portfolio/ai-meowjob.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@500;600;700&family=Lora:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/case.css" />
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html#hero" class="nav-logo">Laura <span>Wang</span></a>
+    <ul class="nav-links" style="list-style:none;">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#growth-experience">Growth</a></li>
+      <li><a href="index.html#ai-growth-tools">AI Tools</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#about" class="mobile-link">About</a>
+  <a href="index.html#growth-experience" class="mobile-link">Growth</a>
+  <a href="index.html#ai-growth-tools" class="mobile-link">AI Tools</a>
+  <a href="index.html#experience" class="mobile-link">Experience</a>
+</div>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-top">
+          <p class="eyebrow">AI Workflow Design · Personal system · In daily use</p>
+          <h1 id="title">Using code for what can be measured and AI for judgment calls</h1>
+          <p class="lead">I'm job-hunting across Europe and Asia, and doing it properly means reading many postings, scoring fit honestly, and tailoring a CV for each role. I built a pipeline that does this every morning. Most of what I learned was about where the AI should not be in charge.</p>
+        </div>
+        <div class="hero-panel">
+          <span class="label">At a glance</span>
+          <ol><li><span><b>Scan:</b> Python pulls new postings from job boards and target-company career pages, then deduplicates them.</span></li><li><span><b>Score:</b> the model gets the job description as text, with no tools, and returns only structured JSON: fit, red flags, recommendation.</span></li><li><span><b>Tailor:</b> one sub-agent per job edits the CV, measures the page count in Word, and loops until it fits on one page.</span></li><li><span><b>Track:</b> Notion is the single source of truth, plus a morning email digest.</span></li></ol>
+        </div>
+        <div class="hero-bottom">
+          <p class="role-statement">I designed the system, set every rule and approval gate, and made the calls on live accounts. Claude Code wrote and tested the code under those rules.</p>
+          <p class="status-note">Built Sep 2026 · Daily job discovery since Dec 2026 · Up to 20 CVs tailored in parallel in one run</p>
+          <div class="stack"><span>Python</span><span>Claude Code sub-agents</span><span>Notion API</span><span>python-docx</span><span>Word automation</span><span>Gmail</span><span>launchd</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="how">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how">A funnel: cheap code first, the model last</h2>
+      
+      <div class="flow">
+<div class="flow-step is-built"><span class="n">Step 1</span><h3>Discover</h3><p>Keyword searches plus target-company boards. Only postings that are new since the last run, filtered by region, role and language.</p><span class="role-tag output who">Code</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step is-built"><span class="n">Step 2</span><h3>Pre-filter</h3><p>Drops stale postings and anything below the fit threshold before any model call.</p><span class="role-tag output who">Code</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step is-built"><span class="n">Step 3</span><h3>Judge</h3><p>The model reads the job description and returns JSON only. It has no tools, so text inside a posting can't make it act.</p><span class="role-tag ai who">Model</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step is-built"><span class="n">Step 4</span><h3>Tailor</h3><p>Parallel sub-agents adjust keywords throughout the CV and measure the page count. Facts and numbers never change.</p><span class="role-tag ai who">AI + code</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step"><span class="n">Step 5</span><h3>Decide</h3><p>I choose where to apply and which channel to use: referral, a direct note to the hiring manager, or a standard application.</p><span class="role-tag mine who">Me</span></div>
+</div>
+      
+    </div>
+  </section><section aria-labelledby="split">
+    <div class="container">
+      <p class="eyebrow">Human / AI split</p>
+      <h2 id="split">Who decided what</h2>
+      
+      <div class="table-wrap"><table><thead><tr><th scope="col">Stage</th><th scope="col">My decisions</th><th scope="col">AI / code</th></tr></thead><tbody><tr><th scope="row">Rules</th><td>Location scoring, fit threshold, one-page limit, bullet format, and no invented experience.</td><td>Encoded the rules in reference files that both sub-agents read, so there is one copy of each rule.</td></tr><tr><th scope="row">Scoring</th><td>Calibrated the rubric and decided not to re-score old rows when the rubric changed.</td><td>Fetches job descriptions deterministically, then the model scores them inside a JSON-only contract.</td></tr><tr><th scope="row">CV</th><td>Reviews every CV before it is sent, and sometimes edits it by hand.</td><td>Tailors the CV, measures page count with real Word layout instead of an estimate, and writes the result and its status to Notion in one update.</td></tr></tbody></table></div>
+      
+    </div>
+  </section><section aria-labelledby="lessons">
+    <div class="container">
+      <p class="eyebrow">What went wrong</p>
+      <h2 id="lessons">Bugs that taught me how agents fail</h2>
+      
+      <div class="lessons"><div class="lesson"><span class="tag">Parallelism</span><h3>Twenty agents, one scratch folder</h3><p>Parallel agents named their temp files with the first 8 characters of an ID. Pages created in the same batch share that prefix, so two agents overwrote each other's work. One agent noticed its CV didn't match its job and reran.</p><p class="fix"><b>Fix</b>Every file is now named with the full unique ID. The lesson: verify the final artifact itself, not the agent's report that it finished.</p></div><div class="lesson"><span class="tag">Measurement</span><h3>“It's already one page” was wrong</h3><p>The master template looked like one page but measured two pages in Word. My first fix compared length against the template, and it still overflowed.</p><p class="fix"><b>Fix</b>The page count is now measured in Word on every iteration, and the tailoring loop stops only on that measurement.</p></div><div class="lesson"><span class="tag">Idempotency</span><h3>The same jobs were tailored twice</h3><p>Tailoring a CV doesn't mean applying, so those jobs stayed in “to apply” and were picked up again on the next run.</p><p class="fix"><b>Fix</b>Before starting, the pipeline checks whether a CV link already exists for that job, and that link is written in the same update as the result.</p></div><div class="lesson"><span class="tag">Security</span><h3>“Read-only” was only a prompt</h3><p>An external review (I had Codex audit the pipeline) flagged that the scoring agent was read-only by instruction only. It still had shell access, and the tailoring agent read untrusted job descriptions while holding write access.</p><p class="fix"><b>Fix</b>Scoring moved into a tool-less model call controlled by Python. Untrusted input and write access are being separated stage by stage.</p></div></div>
+      
+    </div>
+  </section><section aria-labelledby="next">
+    <div class="container">
+      <p class="eyebrow">Beyond the pipeline</p>
+      <h2 id="next">What the pipeline doesn't do</h2>
+      <p class="prose">Automation makes applying cheaper, but cheaper applications aren't my strategy. The pipeline now tracks the channel for each application (referral, cold pitch, standard), so I can compare interview rates by channel and spend my own time where it converts.</p>
+      
+      
+    </div>
+  </section>
+  <section aria-labelledby="more">
+    <div class="container">
+      <p class="eyebrow">AI systems series</p>
+      <h2 id="more">Other systems in this series</h2>
+      <div class="series"><a href="ai-ads-mcp.html" class=""><span class="n">Case 01</span><span class="t">Multi-Client Ads MCP</span></a><a href="ai-meowjob.html" class="current"><span class="n">Case 02</span><span class="t">Job-Search Agent Pipeline</span></a><a href="ai-content-loop.html" class=""><span class="n">Case 03</span><span class="t">SEO × GEO Content Loop</span></a><a href="ai-kol-finder.html" class=""><span class="n">Case 04</span><span class="t">KOL Finder</span></a></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <small>Laura Wang · <a href="index.html" style="font-size:13px;min-height:0;display:inline">Portfolio</a></small>
+  </div>
+</footer>
+<script src="js/case.js"></script>
+</body>
+</html>
